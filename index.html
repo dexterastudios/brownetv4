@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BRONS // CLOUD_SYNC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        /* Your premium CSS stays exactly the same */
+        body { background: #0a0a0b; color: #fff; font-family: 'Inter', sans-serif; padding: 40px; }
+        .asset-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 30px; border-radius: 12px; text-align: center; }
+        .gold { color: #d4af37; }
+    </style>
+</head>
+<body>
+    <div id="status">Connecting to Cloud...</div>
+    <div id="grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;"></div>
+
+    <script>
+        const PROJECT_URL = 'https://whwilpuynwudlddbxmwk.supabase.co';
+        const ANON_KEY = 'sb_publishable_iTuvrnFtnRTPtsd8JWqFTg_dTB2yTzr';
+        
+        // This will work perfectly on GitHub Pages!
+        const supabaseClient = supabase.createClient(PROJECT_URL, ANON_KEY);
+
+        async function loadData() {
+            const { data, error } = await supabaseClient.from('user_collection').select('*');
+            
+            if (error) {
+                document.getElementById('status').innerText = "Uplink Error: " + error.message;
+                return;
+            }
+
+            document.getElementById('status').style.display = 'none';
+            document.getElementById('grid').innerHTML = data.map(item => `
+                <div class="asset-card">
+                    <i class="fas ${item.icon} gold" style="font-size: 3rem;"></i>
+                    <h3>${item.name}</h3>
+                    <p>${item.type}</p>
+                </div>
+            `).join('');
+        }
+        loadData();
+    </script>
+</body>
+</html>
